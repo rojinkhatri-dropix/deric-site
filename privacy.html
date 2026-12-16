@@ -85,6 +85,16 @@ footer{padding:26px 48px;border-top:1px solid var(--border);display:flex;align-i
 }
 .foot-credit{font-size:12px;color:var(--muted);margin-top:6px;}.foot-credit a{color:var(--text);text-decoration:none;font-weight:600;display:inline-block;padding:6px 0 1px;border-bottom:1px solid rgba(46,204,90,.45);transition:color .2s,border-color .2s;}.foot-credit a:hover{color:var(--accent);border-color:var(--accent);}
 </style>
+<meta name="description" content="How Deric collects, uses and protects your information, including waitlist emails and task proof.">
+<link rel="canonical" href="https://getderic.com/privacy">
+<meta property="og:title" content="Privacy Policy - Deric">
+<meta property="og:description" content="How Deric collects, uses and protects your information, including waitlist emails and task proof.">
+<meta property="og:url" content="https://getderic.com/privacy">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deric">
+<meta property="og:image" content="https://getderic.com/logo.png">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/fx.css?v=1">
 </head>
 <body>
 
@@ -223,13 +233,6 @@ footer{padding:26px 48px;border-top:1px solid var(--border);display:flex;align-i
   <p class="foot-credit">Site crafted in Melbourne by <a href="https://dropix.com.au/?utm_source=getderic.com&amp;utm_medium=referral&amp;utm_campaign=client_credit" title="Dropix: websites for local businesses">Dropix</a></p>
 </footer>
 
-<!-- ─── COOKIE BANNER ─── -->
-<div id="cookie-banner" class="hidden">
-  <p>This site uses cookies to improve your experience.</p>
-  <button onclick="acceptCookies()">Accept</button>
-  <button class="cookie-decline" onclick="declineCookies()">Decline</button>
-</div>
-
 <script>
 /* ── SCROLL REVEAL ── */
 const io = new IntersectionObserver(entries => {
@@ -251,11 +254,9 @@ function declineCookies() {
   localStorage.setItem('cookie-consent', 'declined');
   document.getElementById('cookie-banner').classList.add('hidden');
 }
-(function() {
-  if (!localStorage.getItem('cookie-consent')) {
-    document.getElementById('cookie-banner').classList.remove('hidden');
-  }
-})();
+
 </script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="/fx.js?v=1" defer></script>
 </body>
 </html>

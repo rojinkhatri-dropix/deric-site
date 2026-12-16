@@ -146,6 +146,16 @@ footer{padding:26px 48px;border-top:1px solid var(--border);display:flex;align-i
 }
 .foot-credit{font-size:12px;color:var(--muted);margin-top:6px;}.foot-credit a{color:var(--text);text-decoration:none;font-weight:600;display:inline-block;padding:6px 0 1px;border-bottom:1px solid rgba(46,204,90,.45);transition:color .2s,border-color .2s;}.foot-credit a:hover{color:var(--accent);border-color:var(--accent);}
 </style>
+<meta name="description" content="How Deric works: pick a monthly commitment from $5 to $100, get daily tasks, prove them with a photo or video, and earn up to double back.">
+<link rel="canonical" href="https://getderic.com/how-it-works">
+<meta property="og:title" content="How It Works - Deric">
+<meta property="og:description" content="How Deric works: pick a monthly commitment from $5 to $100, get daily tasks, prove them with a photo or video, and earn up to double back.">
+<meta property="og:url" content="https://getderic.com/how-it-works">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deric">
+<meta property="og:image" content="https://getderic.com/logo.png">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/fx.css?v=1">
 </head>
 <body>
 
@@ -263,22 +273,22 @@ footer{padding:26px 48px;border-top:1px solid var(--border);display:flex;align-i
 
   <div class="verify-grid">
     <div class="verify-card" data-d="0">
-      <div class="verify-ico">🤖</div>
+      <div class="verify-ico"><svg class="fx-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16h5"/></svg></div>
       <div class="verify-h">AI Image Analysis</div>
       <p class="verify-p">Our AI checks that your photo or video content matches the assigned task. It recognizes exercises, meals, water bottles, sleep screens, and more.</p>
     </div>
     <div class="verify-card" data-d="120">
-      <div class="verify-ico">🕐</div>
+      <div class="verify-ico"><svg class="fx-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
       <div class="verify-h">Timestamp &amp; Metadata</div>
       <p class="verify-p">Every submission is checked for recency. Recycled or old photos are flagged automatically so only real-time proof counts.</p>
     </div>
     <div class="verify-card" data-d="240">
-      <div class="verify-ico">👥</div>
+      <div class="verify-ico"><svg class="fx-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><circle cx="17" cy="10" r="2.4"/><path d="M16 14.6c2.2.2 3.8 1.6 4.5 4.4"/></svg></div>
       <div class="verify-h">Community Review</div>
       <p class="verify-p">Borderline cases are sent to a pool of verified users for review. This adds a human layer of fairness to the verification process.</p>
     </div>
     <div class="verify-card" data-d="360">
-      <div class="verify-ico">🛡️</div>
+      <div class="verify-ico"><svg class="fx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
       <div class="verify-h">Fraud Detection</div>
       <p class="verify-p">Suspicious patterns, duplicate submissions, and anomalies are flagged for manual review by the Deric team.</p>
     </div>
@@ -329,13 +339,6 @@ footer{padding:26px 48px;border-top:1px solid var(--border);display:flex;align-i
   <p class="foot-copy">&copy; 2026 Deric. Built for people who actually want to change.</p>
   <p class="foot-credit">Site crafted in Melbourne by <a href="https://dropix.com.au/?utm_source=getderic.com&amp;utm_medium=referral&amp;utm_campaign=client_credit" title="Dropix: websites for local businesses">Dropix</a></p>
 </footer>
-
-<!-- ─── COOKIE BANNER ─── -->
-<div id="cookie-banner" class="hidden">
-  <p>This site uses cookies to improve your experience.</p>
-  <button onclick="acceptCookies()">Accept</button>
-  <button class="cookie-decline" onclick="declineCookies()">Decline</button>
-</div>
 
 <script>
 /* ── SCROLL REVEAL ── */
@@ -419,11 +422,9 @@ function declineCookies() {
   localStorage.setItem('cookie-consent', 'declined');
   document.getElementById('cookie-banner').classList.add('hidden');
 }
-(function() {
-  if (!localStorage.getItem('cookie-consent')) {
-    document.getElementById('cookie-banner').classList.remove('hidden');
-  }
-})();
+
 </script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="/fx.js?v=1" defer></script>
 </body>
 </html>
