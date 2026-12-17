@@ -8,11 +8,20 @@
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
 
   /* Buttery scrolling (Lenis) with a mouse wheel; phones keep their own native scroll */
+  /* 17 Dec: Lenis is only fetched on mouse devices (phones never used it), pinned + checked with SRI */
   var lenis = null;
-  if (!calm && mouse && window.Lenis) {
-    lenis = new window.Lenis({ lerp: 0.09, smoothWheel: true });
-    (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
-    $$('a[href^="#"]').forEach(function (a) { a.addEventListener('click', function (e) { var t = $(a.getAttribute('href')); if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -80 }); } }); });
+  if (!calm && mouse) {
+    var ls = document.createElement('script');
+    ls.src = 'https://unpkg.com/lenis@1.1.13/dist/lenis.min.js';
+    ls.integrity = 'sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed';
+    ls.crossOrigin = 'anonymous';
+    ls.onload = function () {
+      if (!window.Lenis) return;
+      lenis = new window.Lenis({ lerp: 0.09, smoothWheel: true });
+      (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+      $$('a[href^="#"]').forEach(function (a) { a.addEventListener('click', function (e) { var t = $(a.getAttribute('href')); if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -80 }); } }); });
+    };
+    document.head.appendChild(ls);
   }
   /* The old "scroll to the waitlist" buttons use scrollIntoView; route them through the smooth scroller too */
   window.fxScrollTo = function (sel) { var t = $(sel); if (!t) { location.href = '/#waitlist'; return; } if (lenis) lenis.scrollTo(t, { offset: -60 }); else t.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); };
@@ -60,7 +69,7 @@
   if (hero && !calm) {
     var cv = document.createElement('canvas'); cv.className = 'fx-field'; cv.setAttribute('aria-hidden', 'true'); hero.prepend(cv);
     var ctx = cv.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1), W, H, pts = [], px = -9999, py = -9999, visible = true;
-    function size() { W = hero.clientWidth; H = hero.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); var n = Math.round(W * H / 9000); pts = []; for (var k = 0; k < n; k++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, r: Math.random() * 1.4 + .4, a: Math.random() * .6 + .2 }); }
+    function size() { W = hero.clientWidth; H = hero.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); var n = Math.round(W * H / (mouse ? 9000 : 16000)); /* phones: fewer points */ pts = []; for (var k = 0; k < n; k++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, r: Math.random() * 1.4 + .4, a: Math.random() * .6 + .2 }); }
     size(); addEventListener('resize', size);
     hero.addEventListener('pointermove', function (e) { var b = hero.getBoundingClientRect(); px = e.clientX - b.left; py = e.clientY - b.top; });
     hero.addEventListener('pointerleave', function () { px = py = -9999; });
